@@ -1,0 +1,17 @@
+---
+- name: Observability - Fetch Interface Stats
+  hosts: switches
+  gather_facts: no
+  become: true
+
+  tasks:
+    - name: Get Raw Interface Stats
+      raw: cat /proc/net/dev
+      register: raw_stats
+
+    - name: Save to local file (on Airflow container)
+      delegate_to: localhost
+      become: false
+      copy:
+        content: "{{ raw_stats.stdout }}"
+        dest: "/tmp/{{ inventory_hostname }}_stats.txt"

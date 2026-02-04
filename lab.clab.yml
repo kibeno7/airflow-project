@@ -1,0 +1,18 @@
+name: noc-portal
+
+topology:
+  nodes:
+    # Switch 1
+    sw1:
+      kind: arista_ceos
+      image: ceos:4.32.0F
+      mgmt-ipv4: 172.20.20.11
+
+    # Switch 2
+    sw2:
+      kind: arista_ceos
+      image: ceos:4.32.0F
+      mgmt-ipv4: 172.20.20.12
+
+  links:
+    - endpoints: ["sw1:eth1", "sw2:eth1"]

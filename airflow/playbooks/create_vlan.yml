@@ -1,0 +1,23 @@
+---
+- name: Network Automation - Create VLAN
+  hosts: switches
+  gather_facts: no
+  become: true
+
+  vars:
+    vlan_id: "{{ vlan_id }}"
+
+  tasks:
+    - name: Create VLAN Interface (Raw Command)
+      raw: |
+        ip link add dummy{{ vlan_id }} type dummy || true
+        ip link set dummy{{ vlan_id }} up
+      register: output
+
+    - name: Verify
+      raw: "ip link show dummy{{ vlan_id }}"
+      register: verify
+
+    - name: Log Result
+      debug:
+        msg: "VLAN {{ vlan_id }} created. Output: {{ verify.stdout_lines[0] }}"
